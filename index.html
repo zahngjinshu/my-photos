@@ -2,97 +2,411 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>张烬疏 · 摄影 · 平面物料</title>
+<meta name="description" content="人像摄影 / 首饰 / 平面海报 / 酒店拍摄">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{margin:0;background:#111;color:#fff;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
-  #home{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:#111 url("D.jpg") center/cover no-repeat;text-align:center;position:relative}
-  #home::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
-  #home>*{position:relative;z-index:2}
-  #home h1{font-size:28px;letter-spacing:3px;margin-bottom:6px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-  #home .sub{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:40px}
-  .nav button{display:block;width:210px;margin:9px;padding:12px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:3px;cursor:pointer;font-size:16px;letter-spacing:1px}
-  .nav button:hover{background:#fff;color:#000}
-  #gallery{display:none;padding:0 10px 50px;max-width:1000px;margin:0 auto}
-  .topbar{display:flex;align-items:center;gap:18px;padding:16px 4px;position:sticky;top:0;background:rgba(17,17,17,.94);margin-bottom:10px}
-  .back-btn{background:none;color:#ccc;border:1px solid #444;padding:8px 16px;cursor:pointer;border-radius:3px;font-size:13px}
-  .topbar h2{font-size:15px;font-weight:400;letter-spacing:2px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}}
-  figure{margin:0;background:#1c1c1c;aspect-ratio:1/1;overflow:hidden}
-  img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
-  .miss{display:flex;align-items:center;justify-content:center;font-size:11px;color:#e05a5a;border:1px dashed #e05a5a;height:100%}
-  footer{text-align:center;margin-top:40px;color:#888;font-size:13px;line-height:2}
-  footer a{color:#aaa;text-decoration:none}
-  #lb{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.93);align-items:center;justify-content:center;z-index:999}
-  #lb img{max-width:90%;max-height:90%;object-fit:contain}
+:root{
+  --bg:#08080a;
+  --fg:#f2efe9;
+  --dim:rgba(242,239,233,.55);
+  --line:rgba(242,239,233,.12);
+  --accent:#c9a227;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block}
+::selection{background:var(--accent);color:#000}
+
+/* ============ 开场黑幕 ============ */
+#curtain{
+  position:fixed;inset:0;z-index:9999;background:#000;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .9s var(--ease),visibility .9s;
+}
+#curtain.gone{opacity:0;visibility:hidden}
+#curtain span{
+  font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--dim);
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.9}}
+
+/* ============ 通用容器 ============ */
+.view{display:none}
+.view.on{display:block;animation:fade .8s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ============ 首页：电影海报 ============ */
+#home{position:relative;height:100svh;min-height:560px;overflow:hidden}
+#homeBg{
+  position:absolute;inset:-4% ;
+  background:#08080a center/cover no-repeat;
+  transform:scale(1.08);
+  animation:kenburns 18s ease-out forwards;
+}
+@keyframes kenburns{to{transform:scale(1)}}
+/* 电影感：上下压黑边 + 暖冷渐变 + 颗粒 */
+#home::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(8,8,10,.85) 0%,rgba(8,8,10,.15) 28%,rgba(8,8,10,.05) 55%,rgba(8,8,10,.95) 100%),
+    radial-gradient(120% 80% at 20% 100%,rgba(201,162,39,.18),transparent 60%),
+    radial-gradient(100% 70% at 90% 10%,rgba(90,120,200,.14),transparent 60%);
+}
+#grain{
+  position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+/* 上下电影黑边 */
+.bar{position:absolute;left:0;right:0;height:min(4.2vh,38px);background:#000;z-index:3}
+.bar.t{top:0}.bar.b{bottom:0}
+
+.home-inner{
+  position:relative;z-index:4;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:calc(min(4.2vh,38px) + 26px) 24px calc(min(4.2vh,38px) + 22px);
+  text-align:center;
+}
+.brand-block{animation:rise 1.2s var(--ease) .15s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.kicker{font-size:10px;letter-spacing:.42em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.brand{font-size:clamp(34px,9vw,74px);font-weight:300;letter-spacing:.16em;line-height:1;text-indent:.16em}
+.brand em{font-style:normal;display:block;font-size:clamp(10px,2.6vw,13px);letter-spacing:.34em;color:var(--dim);margin-top:16px;text-indent:.34em}
+.rule{width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:20px auto 0}
+
+.nav{display:flex;flex-direction:column;gap:2px;width:100%;max-width:340px;animation:rise 1.2s var(--ease) .35s both}
+.nav button{
+  position:relative;background:none;border:0;color:var(--fg);
+  font-family:inherit;font-size:14px;letter-spacing:.24em;text-indent:.24em;
+  padding:13px 0;cursor:pointer;overflow:hidden;
+  border-top:1px solid var(--line);
+}
+.nav button:last-child{border-bottom:1px solid var(--line)}
+.nav button i{
+  position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,162,39,.16),transparent 70%);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);
+}
+.nav button:hover i,.nav button:focus-visible i{transform:scaleX(1)}
+.nav button span{position:relative;display:inline-flex;align-items:center;gap:10px;transition:.4s var(--ease)}
+.nav button:hover span{letter-spacing:.3em;text-indent:.3em;color:var(--accent)}
+.nav button b{font-weight:300;font-size:10px;color:var(--dim);letter-spacing:.1em}
+.scroll-hint{font-size:9px;letter-spacing:.3em;color:rgba(242,239,233,.3);animation:rise 1.2s var(--ease) .55s both}
+
+/* ============ 相册 ============ */
+#gallery{position:relative}
+.topbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;
+  background:linear-gradient(180deg,rgba(8,8,10,.96),rgba(8,8,10,.72));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.back{
+  background:none;border:1px solid var(--line);color:var(--dim);
+  font-family:inherit;font-size:11px;letter-spacing:.16em;
+  padding:8px 14px;border-radius:100px;cursor:pointer;transition:.35s var(--ease);
+}
+.back:hover{color:#000;background:var(--fg);border-color:var(--fg)}
+.ttl{font-size:13px;font-weight:400;letter-spacing:.26em;text-indent:.26em}
+.ttl s{text-decoration:none;color:var(--accent);font-size:10px;letter-spacing:.14em;margin-left:10px}
+.chips{margin-left:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{
+  flex:0 0 auto;background:none;border:1px solid transparent;color:var(--dim);
+  font-family:inherit;font-size:10px;letter-spacing:.14em;padding:6px 11px;border-radius:100px;cursor:pointer;transition:.3s;
+}
+.chips button.on{border-color:rgba(201,162,39,.5);color:var(--accent)}
+.chips button:hover{color:var(--fg)}
+
+.grid{
+  display:grid;gap:3px;padding:3px 3px 0;
+  grid-template-columns:repeat(2,1fr);
+}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr);gap:5px;padding:5px 5px 0}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 8px 0}}
+@media(min-width:1440px){.grid{grid-template-columns:repeat(5,1fr)}}
+
+.shot{
+  position:relative;aspect-ratio:4/5;overflow:hidden;background:#0f0f12;
+  opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+.shot.in{opacity:1;transform:none}
+.shot img{width:100%;height:100%;object-fit:cover;filter:brightness(.88) saturate(.92);transition:transform .9s var(--ease),filter .6s}
+.shot:hover img{transform:scale(1.055);filter:brightness(1) saturate(1.05)}
+.shot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(8,8,10,.55));
+  opacity:0;transition:.5s;
+}
+.shot:hover::after{opacity:1}
+.shot b{
+  position:absolute;left:10px;bottom:9px;z-index:2;
+  font-weight:300;font-size:9px;letter-spacing:.18em;color:rgba(242,239,233,.0);
+  transform:translateY(6px);transition:.5s var(--ease);
+}
+.shot:hover b{color:rgba(242,239,233,.75);transform:none}
+
+.empty{
+  grid-column:1/-1;padding:70px 20px;text-align:center;color:var(--dim);
+  font-size:11px;letter-spacing:.2em;line-height:2.2;
+}
+.empty s{text-decoration:none;color:var(--accent)}
+
+foot,footer{display:block}
+.foot{text-align:center;padding:46px 20px 60px;color:rgba(242,239,233,.28);font-size:10px;letter-spacing:.24em;line-height:2.4}
+.foot a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+
+/* ============ 灯箱 ============ */
+#lb{
+  position:fixed;inset:0;z-index:900;background:rgba(4,4,5,.97);
+  display:none;align-items:center;justify-content:center;cursor:zoom-out;
+  opacity:0;transition:opacity .45s var(--ease);
+}
+#lb.on{display:flex;opacity:1}
+#lbImg{max-width:94vw;max-height:88vh;object-fit:contain;transform:scale(.96);transition:transform .55s var(--ease);box-shadow:0 30px 90px rgba(0,0,0,.8)}
+#lb.on #lbImg{transform:scale(1)}
+#lbCap{position:fixed;bottom:calc(4.2vh + 14px);left:0;right:0;text-align:center;font-size:10px;letter-spacing:.28em;color:var(--dim)}
+#lbX{position:fixed;top:calc(4.2vh + 12px);right:16px;background:none;border:1px solid var(--line);color:var(--dim);border-radius:100px;padding:7px 13px;font-size:10px;letter-spacing:.14em;cursor:pointer;font-family:inherit}
+
+/* ============ 进度条 ============ */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),#e8d18a);z-index:9998;transition:width .25s}
+
+/* 密码 */
+#lock{position:fixed;inset:0;z-index:10000;background:#08080a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#lock h2{font-size:11px;font-weight:300;letter-spacing:.4em;color:var(--dim)}
+#lock input{
+  background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);
+  font-family:inherit;font-size:15px;letter-spacing:.34em;text-align:center;padding:10px 26px;outline:none;width:210px;
+}
+#lock input:focus{border-color:var(--accent)}
+#lock p{font-size:10px;color:#a8504f;letter-spacing:.16em;min-height:12px}
 </style>
 </head>
 <body>
 
-<script>
-  if(prompt('请输入密码') !== '354zjs'){
-    document.body.innerHTML='<h1 style="text-align:center;margin-top:50px;font-weight:400">无权限</h1>';
-    throw new Error('no');
-  }
-</script>
+<div id="prog"></div>
 
-<div id="home">
-  <h1>张烬疏</h1>
-  <div class="sub">摄影 · 平面物料</div>
-  <div class="nav">
-    <button onclick="showCat('portrait')">人像摄影</button>
-    <button onclick="showCat('jewelry')">首饰</button>
-    <button onclick="showCat('poster')">平面海报</button>
-    <button onclick="showCat('hoster')">酒店拍摄</button>
-  </div>
+<!-- 密码门 -->
+<div id="lock">
+  <h2>ENTER</h2>
+  <input id="pw" type="password" placeholder="······" autocomplete="off">
+  <p id="pwMsg"></p>
 </div>
 
-<div id="gallery">
+<!-- 开场黑幕 -->
+<div id="curtain"><span>LOADING</span></div>
+
+<!-- ========== 首页 ========== -->
+<section id="home" class="view on">
+  <div id="homeBg"></div>
+  <div id="grain"></div>
+  <div class="bar t"></div><div class="bar b"></div>
+  <div class="home-inner">
+    <div class="brand-block">
+      <div class="kicker">Photography · Graphic</div>
+      <h1 class="brand">张烬疏<em>ZHANG JINSHU</em></h1>
+      <div class="rule"></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="scroll-hint">SELECT A CHAPTER</div>
+  </div>
+</section>
+
+<!-- ========== 相册 ========== -->
+<section id="gallery" class="view">
   <div class="topbar">
-    <button class="back-btn" onclick="goHome()">← 返回首页</button>
-    <h2 id="catTitle"></h2>
+    <button class="back" onclick="goHome()">← 返回</button>
+    <div class="ttl" id="catTitle"></div>
+    <div class="chips" id="chips"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <footer>合作 / 约片<br><a href=" ">3541504180@qq.com</a ></footer>
-</div>
+  <div class="foot">合作 / 约片<br><a href="mailto:3541504180@qq.com">3541504180@qq.com</a></div>
+</section>
 
-<div id="lb" onclick="this.style.display='none'">< img id="lbImg" alt=""></div>
+<!-- 灯箱 -->
+<div id="lb"><button id="lbX" onclick="closeLb()">CLOSE ✕</button><img id="lbImg" alt=""><div id="lbCap"></div></div>
 
 <script>
-  var CATS = {
-    portrait:{name:'人像摄影',total:18,prefix:'portrait/'},
-    jewelry: {name:'首饰',    total:18,prefix:'jewelry/'},
-    poster:  {name:'平面海报',total:18,prefix:'poster/'},
-    hoster:  {name:'酒店拍摄',total:18,prefix:'hoster/'}
-  };
-  function showCat(key){
-    var cat=CATS[key];
-    document.getElementById('home').style.display='none';
-    document.getElementById('gallery').style.display='block';
-    document.getElementById('catTitle').textContent=cat.name;
-    window.scrollTo(0,0);
-    var grid=document.getElementById('grid'); grid.innerHTML='';
-    for(var i=1;i<=cat.total;i++){
-      (function(i){
-        var n=(i<10?'0'+i:''+i);
-        var fig=document.createElement('figure');
-        var img=document.createElement('img');
-        img.loading='lazy'; img.alt=cat.name+n;
-        img.onerror=function(){this.style.display='none';fig.className='miss';fig.textContent='缺 '+n+'.jpg';};
-        img.onclick=function(){document.getElementById('lbImg').src=img.src;document.getElementById('lb').style.display='flex';};
-        img.src=cat.prefix+n+'.jpg';
-        fig.appendChild(img); grid.appendChild(fig);
-      })(i);
-    }
+/* =========================================================
+   只改这里：往文件夹里丢照片就行，数量不限、不用改代码
+   dir      = 仓库里的文件夹名
+   label    = 导航上显示的名字
+   cover    = 该分类没图时用的占位（可留空）
+   ========================================================= */
+var CATS = [
+  { key:'portrait', dir:'portrait', label:'人像摄影', en:'PORTRAIT' },
+  { key:'jewelry',  dir:'jewelry',  label:'首饰',     en:'JEWELRY'  },
+  { key:'poster',   dir:'poster',   label:'平面海报', en:'POSTER'   },
+  { key:'hoster',   dir:'hoster',   label:'酒店拍摄', en:'HOTEL'    }
+];
+
+/* 探测规则：每个文件夹里从第 1 张往后找，命名 1.jpg / 01.jpg / 1.JPG / 01.png 都能认
+   —— 找到第一张不存在的就停，所以你丢多少张就显示多少张，永远不出现“缺 xx.jpg” */
+var EXTS  = ['jpg','jpeg','JPG','JPEG','png','webp'];
+var PADS  = ['','0'];          // 先试 1.jpg 再试 01.jpg
+var LIMIT = 500;               // 安全阀，纯防止写错死循环，正常碰不到
+
+var cache = {};   // 探测过的分类记下来，切来切去不重复请求 -> 快
+var io = null;    // 懒观察器
+
+/* ---------- 工具：HEAD 探测一张图在不在 ---------- */
+function probe(base, n){
+  return new Promise(function(resolve){
+    var list = [];
+    for(var p=0;p<PADS.length;p++) for(var e=0;e<EXTS.length;e++) list.push(base + PADS[p] + n + '.' + EXTS[e]);
+    var i = 0;
+    (function next(){
+      if(i >= list.length) return resolve(null);
+      var x = new Image();
+      x.onload  = function(){ resolve(list[i]); };
+      x.onerror = function(){ i++; next(); };
+      x.src = list[i] + '?_=' + Date.now();
+    })();
+  });
+}
+
+/* ---------- 扫描一个分类的全部照片 ---------- */
+function scan(cat){
+  if(cache[cat.key]) return Promise.resolve(cache[cat.key]);
+  var base = cat.dir + '/', out = [], n = 1;
+  function step(){
+    if(n > LIMIT) return finish();
+    probe(base, n).then(function(hit){
+      if(!hit) return finish();
+      out.push(hit); n++; step();
+    });
   }
-  function goHome(){
-    document.getElementById('gallery').style.display='none';
-    document.getElementById('home').style.display='flex';
-    window.scrollTo(0,0);
+  function finish(){
+    cache[cat.key] = out;
+    render(cat, out);
   }
-  document.getElementById('lb').onclick=function(){this.style.display='none';};
+  step();
+  return Promise.resolve();
+}
+
+/* ---------- 渲染网格 ---------- */
+function render(cat, imgs){
+  var grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  document.getElementById('catTitle').innerHTML = cat.label + '<s>' + cat.en + ' · ' + imgs.length + '</s>';
+
+  if(!imgs.length){
+    grid.innerHTML = '<div class="empty">这一章还空着<br>把照片丢进 <s>' + cat.dir + '/</s> 文件夹，刷新就有</div>';
+    return;
+  }
+  var frag = document.createDocumentFragment();
+  imgs.forEach(function(src, idx){
+    var fig = document.createElement('figure');
+    fig.className = 'shot';
+    var im = document.createElement('img');
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    im.alt = cat.label + ' ' + (idx+1);
+    im.src = src;
+    im.onload = function(){ fig.classList.add('in'); };
+    im.onerror = function(){ fig.style.display='none'; };   // 半路坏图直接隐身，不显示红框
+    im.addEventListener('click', function(){ openLb(src, cat.label + '  ' + pad(idx+1)); });
+    var b = document.createElement('b'); b.textContent = pad(idx+1);
+    fig.appendChild(im); fig.appendChild(b);
+    frag.appendChild(fig);
+  });
+  grid.appendChild(frag);
+  observe();
+}
+
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+
+/* ---------- 入场动画 ---------- */
+function observe(){
+  if(io) io.disconnect();
+  io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.05});
+  document.querySelectorAll('.shot:not(.in)').forEach(function(el){ io.observe(el); });
+}
+
+/* ---------- 切换 ---------- */
+var cur = null;
+function showCat(key){
+  var cat = CATS.filter(function(c){return c.key===key;})[0]; if(!cat) return;
+  cur = cat;
+  document.getElementById('home').classList.remove('on');
+  document.getElementById('gallery').classList.add('on');
+  document.querySelectorAll('.chips button').forEach(function(b){ b.classList.toggle('on', b.dataset.k===key); });
+  window.scrollTo(0,0);
+  setProg(12);
+  scan(cat);
+}
+function goHome(){
+  document.getElementById('gallery').classList.remove('on');
+  document.getElementById('home').classList.add('on');
+  window.scrollTo(0,0);
+  setProg(0);
+}
+
+/* ---------- 灯箱 ---------- */
+function openLb(src, cap){
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lbCap').textContent = cap;
+  document.getElementById('lb').classList.add('on');
+}
+function closeLb(){ document.getElementById('lb').classList.remove('on'); }
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ closeLb(); goHome(); }
+});
+
+/* ---------- 顶部进度条（顺带当加载反馈） ---------- */
+function setProg(v){ document.getElementById('prog').style.width = v + '%'; }
+
+/* ---------- 建导航 + 分类胶囊 ---------- */
+(function build(){
+  var nav = document.getElementById('nav'), chips = document.getElementById('chips');
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.innerHTML = '<i></i><span>' + c.label + '<b>' + c.en + '</b></span>';
+    b.onclick = function(){ showCat(c.key); };
+    nav.appendChild(b);
+
+    var s = document.createElement('button');
+    s.textContent = c.label; s.dataset.k = c.key;
+    s.onclick = function(){ showCat(c.key); };
+    chips.appendChild(s);
+  });
+})();
+
+/* ---------- 封面：D.jpg，没有就退回纯黑电影底 ---------- */
+(function cover(){
+  var bg = document.getElementById('homeBg');
+  var t = new Image();
+  t.onload = function(){ bg.style.backgroundImage = 'url("D.jpg")'; };
+  t.onerror = function(){ bg.style.backgroundImage = 'linear-gradient(160deg,#1a1730,#0b0b10 55%,#120c14)'; };
+  t.src = 'D.jpg';
+})();
+
+/* ---------- 密码 ---------- */
+var PW = '354zjs';
+var lock = document.getElementById('lock');
+function unlock(){
+  lock.style.transition = 'opacity .6s'; lock.style.opacity = '0';
+  setTimeout(function(){ lock.style.display='none'; }, 600);
+  document.getElementById('curtain').classList.add('gone');
+  setProg(0);
+}
+document.getElementById('pw').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  if(this.value === PW){ unlock(); }
+  else { document.getElementById('pwMsg').textContent = '无权限'; this.value=''; }
+});
+
+/* 页面真加载完再撤黑幕（防白屏闪） */
+window.addEventListener('load', function(){ setTimeout(function(){ if(lock.style.display!=='none') document.getElementById('curtain').classList.add('gone'); }, 500); });
 </script>
 </body>
 </html>
