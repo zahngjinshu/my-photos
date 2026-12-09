@@ -3,235 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品集 | Portfolio</title>
+<title>张烬疏 · 摄影 · 平面物料</title>
 <style>
-:root{--gold:#c9a227;--bg:#0a0a0c;}
-body{margin:0;background:var(--bg);color:#ece8e1;font-family:sans-serif;overflow-x:hidden;}
-/* 电影黑边 */
-.cine-border{position:fixed;left:0;right:0;height:4vh;background:#000;z-index:999;}
-.cine-border.top{top:0;}
-.cine-border.bottom{bottom:0;}
-/* 封面 */
-#home{position:relative;height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
-#home::before{content:"";position:absolute;inset:0;background:url('D.jpg') center/cover no-repeat;animation:kenburns 18s ease-out forwards;opacity:.6;}
-#home::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom, rgba(8,8,10,.85), rgba(201,162,39,.15), rgba(8,8,10,.95));}
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
-.title{position:relative;z-index:2;}
-.title h1{font-size:clamp(2rem,5vw,4rem);letter-spacing:.5em;text-indent:.5em;margin:0;font-weight:300;}
-.title .line{width:1px;height:60px;background:var(--gold);margin:20px auto;}
-.title p{letter-spacing:.3em;color:var(--gold);margin:0;}
-/* 导航 */
-nav{position:fixed;top:50%;right:20px;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:15px;}
-nav button{background:rgba(10,10,12,.8);border:1px solid rgba(236,232,225,.2);color:#ece8e1;padding:10px 15px;cursor:pointer;backdrop-filter:blur(5px);transition:.4s;font-size:12px;letter-spacing:.2em;writing-mode:vertical-rl;}
-nav button:hover, nav button.on{border-color:var(--gold);color:var(--gold);background:rgba(201,162,39,.1);}
-/* 顶栏分类 */
-.top{position:sticky;top:4vh;z-index:800;background:rgba(10,10,12,.9);backdrop-filter:blur(10px);padding:15px 20px;border-bottom:1px solid rgba(236,232,225,.1);display:flex;justify-content:center;gap:10px;}
-.chip{padding:6px 15px;border:1px solid rgba(236,232,225,.2);border-radius:20px;cursor:pointer;font-size:13px;letter-spacing:.1em;transition:.3s;}
-.chip.on{background:var(--gold);color:#0a0a0c;border-color:var(--gold);}
-.chip:hover{border-color:var(--gold);}
-/* 相册网格 */
-.gallery{padding:20px 5vw;min-height:80vh;}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
-.shot{position:relative;aspect-ratio:4/5;overflow:hidden;background:#111;cursor:zoom-in;}
-.shot img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.9) saturate(.9);transition:.5s cubic-bezier(.2,.7,.2,1);}
-.shot:hover img{filter:brightness(1.05) saturate(1.1);transform:scale(1.03);}
-/* 灯箱 */
-#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1000;display:none;align-items:center;justify-content:center;}
-#lightbox img{max-width:90vw;max-height:85vh;box-shadow:0 0 30px rgba(0,0,0,.5);animation:zoomIn .4s cubic-bezier(.2,.7,.2,1) forwards;}
-@keyframes zoomIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
-/* 联系区 */
-.contact{padding:80px 20px;text-align:center;border-top:1px solid rgba(236,232,225,.1);background:#050505;}
-.contact h2{color:var(--gold);font-weight:300;letter-spacing:.3em;margin-bottom:40px;}
-.info{display:flex;flex-direction:column;gap:20px;max-width:400px;margin:0 auto;font-size:15px;letter-spacing:.1em;}
-.info a{color:#ece8e1;text-decoration:none;border-bottom:1px solid rgba(201,162,39,.3);padding-bottom:5px;transition:.3s;}
-.info a:hover{border-color:var(--gold);color:var(--gold);}
-.copy-btn{margin-top:30px;padding:10px 30px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;letter-spacing:.2em;transition:.3s;}
-.copy-btn:hover{background:var(--gold);color:#0a0a0c;}
-/* 加载提示 */
-.loading{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:9999;width:0;transition:width .3s;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{margin:0;background:#111;color:#fff;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+  #home{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:#111 url("D.jpg") center/cover no-repeat;text-align:center;position:relative}
+  #home::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
+  #home>*{position:relative;z-index:2}
+  #home h1{font-size:28px;letter-spacing:3px;margin-bottom:6px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  #home .sub{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:40px}
+  .nav button{display:block;width:210px;margin:9px;padding:12px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:3px;cursor:pointer;font-size:16px;letter-spacing:1px}
+  .nav button:hover{background:#fff;color:#000}
+  #gallery{display:none;padding:0 10px 50px;max-width:1000px;margin:0 auto}
+  .topbar{display:flex;align-items:center;gap:18px;padding:16px 4px;position:sticky;top:0;background:rgba(17,17,17,.94);margin-bottom:10px}
+  .back-btn{background:none;color:#ccc;border:1px solid #444;padding:8px 16px;cursor:pointer;border-radius:3px;font-size:13px}
+  .topbar h2{font-size:15px;font-weight:400;letter-spacing:2px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}}
+  figure{margin:0;background:#1c1c1c;aspect-ratio:1/1;overflow:hidden}
+  img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+  footer{text-align:center;margin-top:40px;color:#888;font-size:13px;line-height:2}
+  footer a{color:#aaa;text-decoration:none}
+  #cpBtn{margin-top:12px;background:none;border:1px solid #444;color:#aaa;padding:6px 16px;border-radius:3px;cursor:pointer;font-size:12px;letter-spacing:1px;font-family:inherit}
+  #cpBtn:hover{border-color:#aaa;color:#fff}
+  #lb{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.93);align-items:center;justify-content:center;z-index:999}
+  #lb img{max-width:90%;max-height:90%;object-fit:contain}
+  /* ===== 页面内密码门 ===== */
+  #lock{position:fixed;inset:0;z-index:2000;background:#0d0d0f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  #lock .t{font-size:11px;letter-spacing:.42em;color:#888;text-indent:.42em}
+  #lock input{width:210px;padding:11px;background:#161618;border:1px solid #333;border-radius:3px;color:#fff;font-size:15px;letter-spacing:2px;text-align:center;outline:none;font-family:inherit}
+  #lock input:focus{border-color:#aaa}
+  #lock button{width:210px;padding:11px;background:#eee;color:#111;border:0;border-radius:3px;font-size:14px;letter-spacing:2px;cursor:pointer;font-family:inherit}
+  #lock button:active{opacity:.8}
+  #lock .msg{font-size:12px;color:#e07070;min-height:16px;letter-spacing:1px}
 </style>
 </head>
 <body>
 
-<div class="cine-border top"></div>
-<div class="cine-border bottom"></div>
-<div class="loading" id="loading"></div>
-
-<!-- 封面 -->
-<section id="home">
-  <div class="title">
-    <h1>影 像</h1>
-    <div class="line"></div>
-    <p>CINEMATIC PORTFOLIO</p>
-  </div>
-</section>
-
-<!-- 导航 -->
-<nav>
-  <button data-cat="portrait">人像</button>
-  <button data-cat="jewelry">首饰</button>
-  <button data-cat="poster">海报</button>
-  <button data-cat="hoster">酒店</button>
-  <button data-cat="contact">联系</button>
-</nav>
-
-<!-- 顶栏 -->
-<div class="top" id="topChips" style="display:none;">
-  <span class="chip on" data-cat="portrait">人像</span>
-  <span class="chip" data-cat="jewelry">首饰</span>
-  <span class="chip" data-cat="poster">海报</span>
-  <span class="chip" data-cat="hoster">酒店</span>
+<!-- ===== 密码门（替代 prompt，微信里不会被吞） ===== -->
+<div id="lock">
+  <div class="t">ENTER</div>
+  <input id="pw" type="password" placeholder="输入访问密码" autocomplete="off">
+  <button id="pwBtn">进入</button>
+  <div class="msg" id="pwMsg"></div>
 </div>
 
-<!-- 相册 -->
-<section class="gallery" id="gallery"></section>
-
-<!-- 联系 -->
-<section class="contact" id="contact" style="display:none;">
-  <h2>合 作 约 片</h2>
-  <div class="info">
-    <a href="tel:17386144716">电话：173 8614 4716</a>
-    <a href="weixin://JinShu3541504180">微信：JinShu3541504180</a>
-    <a href="mailto:3541504180@qq.com">邮件：3541504180@qq.com</a>
+<div id="home">
+  <h1>张烬疏</h1>
+  <div class="sub">摄影 · 平面物料</div>
+  <div class="nav">
+    <button onclick="showCat('portrait')">人像摄影</button>
+    <button onclick="showCat('jewelry')">首饰</button>
+    <button onclick="showCat('poster')">平面海报</button>
+    <button onclick="showCat('hoster')">酒店拍摄</button>
   </div>
-  <button class="copy-btn" onclick="copyInfo()">复制微信 / 手机</button>
-</section>
+</div>
 
-<!-- 灯箱 -->
-<div id="lightbox"><img src="" alt=""></div>
+<div id="gallery">
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">← 返回首页</button>
+    <h2 id="catTitle"></h2>
+  </div>
+  <div class="grid" id="grid"></div>
+  <footer>
+    合作 / 约片<br>
+    <a href="tel:17386144716">173 8614 4716</a>　·　微信 JinShu3541504180<br>
+    <a href="mailto:3541504180@qq.com">3541504180@qq.com</a><br>
+    <button id="cpBtn" onclick="cp()">复制微信 / 手机</button>
+  </footer>
+</div>
+
+<div id="lb" onclick="this.style.display='none'"><img id="lbImg" alt=""></div>
 
 <script>
-const CATS = {
-  portrait:{dir:'portrait', name:'人像'},
-  jewelry:{dir:'jewelry', name:'首饰'},
-  poster:{dir:'poster', name:'海报'},
-  hoster:{dir:'hoster', name:'酒店'}
-};
-const cache = {};
-let curCat = null;
-
-async function loadCat(catId){
-  if(cache[catId]) return cache[catId];
-  const dir = CATS[catId].dir;
-  const imgs = [];
-  document.getElementById('loading').style.width = '30%';
-  
-  // 并发探测
-  const checkImg = async i => {
-    const num = i.toString().padStart(2,'0');
-    const exts = ['jpg','JPG','png','webp'];
-    for(let ext of exts){
-      const url = `${dir}/${num}.${ext}`;
-      try{
-        const res = await fetch(url, {method:'HEAD'});
-        if(res.ok) return url;
-      }catch(e){}
+/* ===== 密码：354zjs，同一次浏览刷新不用重输 ===== */
+(function(){
+  var KEY='354zjs', lock=document.getElementById('lock');
+  if(sessionStorage.getItem('zjs_ok')==='1'){ lock.style.display='none'; return; }
+  function go(){
+    var p=document.getElementById('pw');
+    if(p.value.trim()===KEY){
+      sessionStorage.setItem('zjs_ok','1');
+      lock.style.display='none';
+    }else{
+      document.getElementById('pwMsg').textContent='密码不对，再试一次';
+      p.value=''; p.focus();
     }
-    return null;
-  };
-  
-  let i = 1;
-  while(true){
-    const url = await checkImg(i);
-    if(url) imgs.push(url);
-    else {
-      // 连续两张找不到就停
-      const next = await checkImg(i+1);
-      if(!next) break;
-      imgs.push(null); // 占位防断
-    }
-    i++;
-    if(i > 50) break;
   }
-  
-  cache[catId] = imgs.filter(Boolean);
-  document.getElementById('loading').style.width = '100%';
-  setTimeout(()=>document.getElementById('loading').style.width = '0', 300);
-  return cache[catId];
-}
+  document.getElementById('pwBtn').onclick=go;
+  document.getElementById('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+  document.getElementById('pw').focus();
+})();
 
-async function showCat(catId){
-  curCat = catId;
-  document.getElementById('topChips').style.display = 'flex';
-  document.getElementById('contact').style.display = 'none';
-  document.getElementById('gallery').style.display = 'block';
-  
-  // 更新导航状态
-  document.querySelectorAll('nav button').forEach(b=>{
-    b.classList.toggle('on', b.dataset.cat === catId);
-  });
-  document.querySelectorAll('.chip').forEach(b=>{
-    b.classList.toggle('on', b.dataset.cat === catId);
-  });
-  
-  const imgs = await loadCat(catId);
-  const grid = document.getElementById('gallery');
-  grid.innerHTML = '';
-  
-  if(imgs.length === 0){
-    grid.innerHTML = '<div style="text-align:center;padding:50px;color:#666;">暂无作品</div>';
-    return;
-  }
-  
-  imgs.forEach((src, idx) => {
-    const div = document.createElement('div');
-    div.className = 'shot';
-    div.style.opacity = '0';
-    div.innerHTML = `<img loading="lazy" src="${src}" alt="${CATS[catId].name} ${idx+1}">`;
-    grid.appendChild(div);
-    
-    // 错落淡入
-    setTimeout(()=>{
-      div.style.transition = 'opacity .8s cubic-bezier(.2,.7,.2,1)';
-      div.style.opacity = '1';
-    }, idx * 50);
-    
-    div.onclick = () => openLightbox(src);
-  });
-}
-
-function openLightbox(src){
-  document.getElementById('lightbox').style.display = 'flex';
-  document.getElementById('lightbox').querySelector('img').src = src;
-}
-document.getElementById('lightbox').onclick = () => {
-  document.getElementById('lightbox').style.display = 'none';
+/* ===== 分类：只写文件夹名，不写张数 =====
+   以后往文件夹里丢 01.jpg、02.jpg… 就行，代码一个字都不用改 */
+var CATS = {
+  portrait:{name:'人像摄影',prefix:'portrait/'},
+  jewelry: {name:'首饰',    prefix:'jewelry/'},
+  poster:  {name:'平面海报',prefix:'poster/'},
+  hoster:  {name:'酒店拍摄',prefix:'hoster/'}
 };
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
-});
 
-// 绑定事件
-document.querySelectorAll('nav button').forEach(btn=>{
-  btn.onclick = () => {
-    const cat = btn.dataset.cat;
-    if(cat === 'contact'){
-      document.getElementById('contact').style.display = 'block';
-      document.getElementById('gallery').style.display = 'none';
-      document.getElementById('topChips').style.display = 'none';
-      document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
-      btn.classList.add('on');
-      window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
-    } else {
-      showCat(cat);
-      window.scrollTo({top:document.getElementById('topChips').offsetTop, behavior:'smooth'});
+var EXTS  = ['jpg','JPG','jpeg','png','webp'];  // 后缀自动兼容
+var BATCH = 24;   // 每批并发 24 张
+var MAXB  = 20;   // 最多 20 批（=480 张），正常远远碰不到
+
+function showCat(key){
+  var cat=CATS[key];
+  document.getElementById('home').style.display='none';
+  document.getElementById('gallery').style.display='block';
+  document.getElementById('catTitle').textContent=cat.name;
+  window.scrollTo(0,0);
+
+  var grid=document.getElementById('grid');
+  grid.innerHTML='';
+  var n=1, b=0, pending=0, hit=false, stop=false;
+
+  function tick(){
+    pending--;
+    if(pending<=0 && !stop){
+      if(hit){ hit=false; nextBatch(); }   // 本批还有图 → 继续往后找
+      else { stop=true; }                  // 整批都空 → 收手，不画红框
     }
-  };
-});
-document.querySelectorAll('.chip').forEach(btn=>{
-  btn.onclick = () => showCat(btn.dataset.cat);
-});
+  }
 
-function copyInfo(){
-  navigator.clipboard.writeText('17386144716 / JinShu3541504180').then(()=>{
-    alert('已复制：17386144716 / JinShu3541504180');
-  });
+  function nextBatch(){
+    if(stop || b++>=MAXB) return;
+    pending=BATCH; hit=false;
+    var frag=document.createDocumentFragment();
+    for(var k=0;k<BATCH;k++){
+      (function(idx){
+        var base=cat.prefix+(idx<10?'0'+idx:''+idx);
+        var fig=document.createElement('figure');
+        var img=document.createElement('img');
+        img.alt=cat.name+' '+idx;
+        img.dataset.e='0';
+        img.onload=function(){ hit=true; tick(); };
+        img.onerror=function(){
+          var e=parseInt(this.dataset.e,10)+1;
+          if(e<EXTS.length){ this.dataset.e=e; this.src=base+'.'+EXTS[e]; return; }
+          if(fig.parentNode) fig.parentNode.removeChild(fig);  // 缺图直接隐身
+          tick();
+        };
+        img.onclick=function(){
+          document.getElementById('lbImg').src=this.src;
+          document.getElementById('lb').style.display='flex';
+        };
+        img.src=base+'.'+EXTS[0];
+        fig.appendChild(img); frag.appendChild(fig);
+      })(n++);
+    }
+    grid.appendChild(frag);
+  }
+  nextBatch();   // 浏览器自己并发，不等排队
 }
 
-// 初始化
-showCat('portrait');
+function goHome(){
+  document.getElementById('gallery').style.display='none';
+  document.getElementById('home').style.display='flex';
+  window.scrollTo(0,0);
+}
+document.getElementById('lb').onclick=function(){ this.style.display='none'; };
+
+function cp(){
+  var t='手机 17386144716  微信 JinShu3541504180';
+  var done=function(){
+    var b=document.getElementById('cpBtn'), o=b.textContent;
+    b.textContent='已复制 ✓'; setTimeout(function(){ b.textContent=o; },1600);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,done);
+  }else{
+    var i=document.createElement('input'); i.value=t;
+    document.body.appendChild(i); i.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    i.remove(); done();
+  }
+}
 </script>
 </body>
 </html>
